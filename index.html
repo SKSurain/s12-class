@@ -8,7 +8,7 @@
 <meta property="og:description" content="Small group workout in Johor Bahru for men and women 35 and up. First class free.">
 <meta property="og:image" content="https://s12fitness.my/media/poster.jpg">
 <meta property="og:url" content="https://s12fitness.my/">
-<meta name="claude:search" content="Short sales page for a small evening strength class in Johor Bahru. Visitors watch a class video, read three common questions and answer a four-step form that writes a WhatsApp message for a free first class. Centred white and dojo-blue layout with yellow buttons.">
+<meta name="claude:search" content="Short sales page for a small evening strength class in Johor Bahru. Visitors watch a class video, read three common questions and answer a short form that writes a WhatsApp message for a free first class. Centred white and dojo-blue layout with yellow buttons.">
 <meta name="description" content="Small strength class in Johor Bahru for men and women 35 and above. Tuesday and Thursday, 6:30pm, Jalan Kolam Air. First class free.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
 <style>
@@ -72,14 +72,14 @@ dialog::backdrop{background:#0b1430e6}
  </div>
 </div></div>
 <div class="offer wrap">
- <p>Tuesday and Thursday at 6:30pm. <b>Your first class is free.</b> Tell me 4 things. I will help you start the easy way.</p>
+ <p>Tuesday and Thursday at 6:30pm. <b>Your first class is free.</b> Tell me a few things. I will help you start the easy way.</p>
  <button type="button" class="cta go" id="first">Free class on WhatsApp</button>
 </div>
 <section class="faq wrap">
  <h2>You may ask</h2>
  <details><summary>My knee or back hurts</summary><div><p>Tell me before class. I will give you an easier way.</p><p>Are you sick, or did you have an operation? Ask your doctor first.</p></div></details>
  <details><summary>I am not fit. Can I do it?</summary><div><p>Yes. Every move has an easy way and a hard way. Start easy. Rest when you want.</p></div></details>
- <details><summary>How much is it?</summary><div><p><b>First class free.</b></p><p>After that, 8 classes in a month cost RM199. One class costs RM40. Class plus 2 private lessons costs RM399.</p></div></details>
+ <details><summary>How much is it?</summary><div><p><b>Your first class is free.</b></p><p>After that, RM199 a month for 8 classes.</p></div></details>
  <button type="button" class="cta go">Free class on WhatsApp</button>
 </section>
 </main>
@@ -101,21 +101,24 @@ dialog::backdrop{background:#0b1430e6}
  <div class="step"><h2>What is your name?</h2><input class="field" id="name" autocomplete="given-name" aria-label="Your name" maxlength="40"><p id="err" hidden>Type your name first.</p><button class="cta" type="button" id="next">Next</button></div>
  <div class="step" data-q="who"><h2>Who is this for?</h2><button class="opt" type="button">For me</button><button class="opt" type="button">For my parent</button></div>
  <div class="step" data-q="pain"><h2>Does anything hurt?</h2><button class="opt" type="button">Nothing hurts</button><button class="opt" type="button">Knee</button><button class="opt" type="button">Back</button><button class="opt" type="button">Shoulder or other place</button></div>
+ <div class="step" data-q="want"><h2>What do you want?</h2><button class="opt" type="button">Group class</button><button class="opt" type="button">1-on-1 PT (in person or online)</button></div>
  <div class="step" data-q="day"><h2>What day can you come?</h2><button class="opt" type="button">Tuesday</button><button class="opt" type="button">Thursday</button></div>
- <div class="step"><h2>All done</h2><p>Send me your answers. I will tell you if your free class is set.</p><a class="cta" id="send" target="_blank" rel="noopener" href="https://wa.me/60187804827">Send on WhatsApp</a><p class="consent">When you send, you say yes to the rules at the bottom of this page.</p></div>
+ <div class="step"><h2>All done</h2><p id="done">Send me your answers. I will tell you if your free class is set.</p><a class="cta" id="send" target="_blank" rel="noopener" href="https://wa.me/60187804827">Send on WhatsApp</a><p class="consent">When you send, you say yes to the rules at the bottom of this page.</p></div>
 </dialog>
 
 <script>
 {
  const $=i=>document.getElementById(i),dlg=$('form'),steps=[...dlg.querySelectorAll('.step')];
- let step=0,ans={};
+ let step=0,ans={want:'Group class'};
+ const pt=()=>ans.want.startsWith('1-on-1');
  const show=()=>{
   steps.forEach((s,i)=>s.hidden=i!==step);
   $('back').style.visibility=step?'visible':'hidden';
-  $('count').textContent=step<4?`Question ${step+1} of 4`:'Last step';
+  $('count').textContent=step<steps.length-1?`Question ${step+1} of ${steps.length-1}`:'Last step';
+  $('done').textContent=pt()?'Send me your answers. I will reply about 1-on-1 training.':'Send me your answers. I will tell you if your free class is set.';
   $('prog').style.width=`${(step+1)/steps.length*100}%`;
   for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.setAttribute('aria-pressed',ans[s.dataset.q]===b.textContent);
-  const m=`Hi Coach Surain, CLASS. I want to try the free class.\nName: ${$('name').value.trim()}\n${ans.who||''}\nPain: ${ans.pain||''}\nDay: ${ans.day||''}`;
+  const m=`Hi Coach Surain, ${pt()?'PT. I want to ask about 1-on-1 training.':'CLASS. I want to try the free class.'}\nName: ${$('name').value.trim()}\n${ans.who||''}\nPain: ${ans.pain||''}${pt()?'':`\nDay: ${ans.day||''}`}`;
   $('send').href='https://wa.me/60187804827?text='+encodeURIComponent(m);
  };
  const open=()=>{show();dlg.showModal();$('hero').pause()};
@@ -123,8 +126,8 @@ dialog::backdrop{background:#0b1430e6}
  const name=()=>{const ok=$('name').value.trim();$('err').hidden=!!ok;if(ok){step=1;show()}};
  $('next').onclick=name;
  $('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();name()}};
- for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.onclick=()=>{ans[s.dataset.q]=b.textContent;step++;show()};
- $('back').onclick=()=>{step--;show()};
+ for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.onclick=()=>{ans[s.dataset.q]=b.textContent;step+=s.dataset.q==='want'&&pt()?2:1;show()};
+ $('back').onclick=()=>{step-=step===steps.length-1&&pt()?2:1;show()};
  $('shut').onclick=()=>dlg.close();
  dlg.onclose=()=>$('hero').play().catch(()=>{});
  $('sound').onclick=()=>{const v=$('hero');v.muted=false;v.loop=false;v.controls=true;v.classList.add('full');v.currentTime=0;v.play().catch(()=>{});$('sound').hidden=true};
@@ -132,7 +135,7 @@ dialog::backdrop{background:#0b1430e6}
  document.querySelectorAll('main .go').forEach(a=>io.observe(a));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('hero');v.autoplay=false;v.pause();v.controls=true}
  window.claude?.hot?.snapshot?.(()=>({step,ans,name:$('name').value,open:dlg.open}));
- const back=d=>{if(d?.ans){ans=d.ans;step=d.step||0;$('name').value=d.name||'';if(d.open)open()}};
+ const back=d=>{if(d?.ans){ans={want:'Group class',...d.ans};step=d.step||0;$('name').value=d.name||'';if(d.open)open()}};
  window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
 }
 </script>
