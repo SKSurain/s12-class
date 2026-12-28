@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strength class in Johor Bahru | S12 Fitness</title>
+<meta property="og:title" content="Get strong, even if you never work out">
+<meta property="og:description" content="Small group workout in Johor Bahru for men and women 35 and up. First class free.">
+<meta property="og:image" content="https://s12fitness.my/media/poster.jpg">
+<meta property="og:url" content="https://s12fitness.my/">
+<meta name="claude:search" content="Short sales page for a small evening strength class in Johor Bahru. Visitors watch a class video, read three common questions and answer a four-step form that writes a WhatsApp message for a free first class. Centred white and dojo-blue layout with yellow buttons.">
+<meta name="description" content="Small strength class in Johor Bahru for men and women 35 and above. Tuesday and Thursday, 6:30pm, Jalan Kolam Air. First class free.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
+<style>
+/* layout: navy hero with framed video, white offer band, dark question bars, blue footer */
+:root{color-scheme:light;--navy:#0f1a3d;--blue:#1c3a86;--ink:#141b33;--soft:#454c63;--paper:#fff;--mist:#f2f3f7;--ball:#dff03a;--head:"Poppins",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 20px/1.5 var(--head);-webkit-font-smoothing:antialiased;text-align:center}
+h1,h2,p{margin:0;text-wrap:balance}
+.wrap{max-width:600px;margin-inline:auto;padding-inline:20px}
+.hero{background:radial-gradient(120% 70% at 50% 45%,var(--blue),var(--navy) 75%);color:#fff;padding:14px 0 30px}
+.badge{display:inline-block;background:#fff;color:var(--navy);font-size:14px;font-weight:600;padding:4px 14px;border-radius:6px}
+h1{font-size:clamp(29px,8vw,44px);font-weight:800;line-height:1.15;text-transform:uppercase;margin-top:14px}
+.sub{font-size:20px;line-height:1.4;margin-top:10px;color:#dfe5f8}
+.video{position:relative;width:min(100%,max(250px,34svh));margin:18px auto 0;border:4px solid var(--ball);border-radius:16px;overflow:hidden;box-shadow:0 0 34px #dff03a66}
+.video video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.video video.full{aspect-ratio:9/16}
+#sound{position:absolute;bottom:10px;right:10px;border:0;border-radius:99px;background:#000b;color:#fff;font:600 15px var(--head);padding:10px 14px;cursor:pointer}
+.offer{padding:28px 0 8px}
+.offer p{margin-bottom:20px;color:var(--soft)}.offer b{color:var(--ink)}
+.cta{display:inline-block;border:0;border-radius:99px;background:var(--ball);color:var(--navy);font:600 19px/1.3 var(--head);padding:14px 30px;cursor:pointer;box-shadow:0 6px 18px #0f1a3d26}
+:focus-visible{outline:3px solid #5b7be0;outline-offset:3px}
+h2{font-size:29px;font-weight:800;line-height:1.2}
+.faq{padding:44px 20px 40px}.faq h2{margin-bottom:18px}
+details{margin-bottom:12px;text-align:left}
+summary{list-style:none;cursor:pointer;position:relative;background:var(--navy);color:#fff;border-radius:10px;padding:16px 46px 16px 18px;font-size:19px;font-weight:600;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;translate:0 -50%;font-size:28px;font-weight:400}
+[open] summary::after{content:"×"}
+details div{padding:14px 6px 6px;color:var(--soft)}details p+p{margin-top:8px}
+.faq .cta{margin-top:14px}
+footer{background:var(--blue);color:#e3e8fa;font-size:15px;padding:28px 0 100px}
+footer a{color:#fff}footer p{margin-top:10px}
+footer details{margin:14px 0 0}
+footer summary{background:none;text-align:center;font-size:16px;padding:8px 34px;text-decoration:underline}
+footer summary::after{font-size:22px}
+footer details div{color:#e3e8fa}
+.bar{position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fffffff5;border-top:1px solid #dcdee4;visibility:hidden}
+dialog{border:1px solid #dcdee4;border-radius:18px;padding:0;width:min(94vw,440px);color:var(--ink);text-align:center}
+dialog::backdrop{background:#0b1430e6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 18px;border-bottom:1px solid #e4e6ee;font-size:15px;color:var(--soft)}
+.top button{border:0;background:none;color:var(--ink);font:600 16px var(--head);padding:12px 0;min-width:60px;cursor:pointer}
+.prog{height:6px;background:#e4e6ee}.prog i{display:block;height:100%;background:var(--blue)}
+.step{padding:22px 20px 26px}.step h2{font-size:25px;margin-bottom:6px}
+.opt,.field{display:block;width:100%;min-height:58px;margin-top:10px;border-radius:10px;border:1.5px solid #a9aebc;background:#fff;color:var(--ink);font:500 20px var(--head);padding:0 16px}
+.opt{cursor:pointer}.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.step .cta{display:block;width:100%;border-radius:10px;margin-top:14px;text-decoration:none}
+.consent{font-size:15px;color:var(--soft);margin-top:14px}
+#err{color:#b3261e;font-size:17px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><div class="wrap">
+ <p class="badge">Johor Bahru · Only 5 new spots</p>
+ <h1>Get strong, even if you never work out</h1>
+ <p class="sub">Small group workout for men and women 35 and up</p>
+ <div class="video">
+  <video id="hero" src="media/hero.mp4" poster="media/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Coach Surain introduces the class, with captions"></video>
+  <button id="sound" type="button">🔊 Sound</button>
+ </div>
+</div></div>
+<div class="offer wrap">
+ <p>Tuesday and Thursday at 6:30pm. <b>Your first class is free.</b> Tell me 4 things. I will help you start the easy way.</p>
+ <button type="button" class="cta go" id="first">Free class on WhatsApp</button>
+</div>
+<section class="faq wrap">
+ <h2>You may ask</h2>
+ <details><summary>My knee or back hurts</summary><div><p>Tell me before class. I will give you an easier way.</p><p>Are you sick, or did you have an operation? Ask your doctor first.</p></div></details>
+ <details><summary>I am not fit. Can I do it?</summary><div><p>Yes. Every move has an easy way and a hard way. Start easy. Rest when you want.</p></div></details>
+ <details><summary>How much is it?</summary><div><p><b>First class free.</b></p><p>After that, 8 classes in a month cost RM199. One class costs RM40. Class plus 2 private lessons costs RM399.</p></div></details>
+ <button type="button" class="cta go">Free class on WhatsApp</button>
+</section>
+</main>
+<footer><div class="wrap">
+ <p>Shield Martial Arts &amp; Fitness Academy, Jalan Kolam Air, Johor Bahru<br>6:30 to 7:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Shield+Martial+Arts+%26+Fitness+Academy+Johor" target="_blank" rel="noopener">Map</a></p>
+ <details id="legal"><summary>Rules, safety and your details</summary><div>
+  <p><b>Your details.</b> This page does not keep your answers. They go into a WhatsApp message. You choose to send it. I only use them to reply and set up your class. You can ask me to delete them any time.</p>
+  <p><b>Rules.</b> These prices are for new people from January 2027. Pay first, then book. The 8 classes must be used in 1 month. Classes you miss do not move to the next month.</p>
+  <p><b>Safety.</b> You can get hurt when you exercise. Tell me if you have pain, an injury, a sickness, or are pregnant. Ask your doctor first. You sign a health form before your first class. Every body changes in its own way.</p>
+ </div></details>
+ <p>S12 Fitness (S Twelve Fitness) · 018-780 4827</p>
+</div></footer>
+
+<div class="bar" id="bar"><button type="button" class="cta go">Free class on WhatsApp</button></div>
+
+<dialog id="form" aria-label="Free class questions">
+ <div class="top"><button type="button" id="back">Back</button><span id="count"></span><button type="button" id="shut">Close</button></div>
+ <div class="prog"><i id="prog"></i></div>
+ <div class="step"><h2>What is your name?</h2><input class="field" id="name" autocomplete="given-name" aria-label="Your name" maxlength="40"><p id="err" hidden>Type your name first.</p><button class="cta" type="button" id="next">Next</button></div>
+ <div class="step" data-q="who"><h2>Who is this for?</h2><button class="opt" type="button">For me</button><button class="opt" type="button">For my parent</button></div>
+ <div class="step" data-q="pain"><h2>Does anything hurt?</h2><button class="opt" type="button">Nothing hurts</button><button class="opt" type="button">Knee</button><button class="opt" type="button">Back</button><button class="opt" type="button">Shoulder or other place</button></div>
+ <div class="step" data-q="day"><h2>What day can you come?</h2><button class="opt" type="button">Tuesday</button><button class="opt" type="button">Thursday</button></div>
+ <div class="step"><h2>All done</h2><p>Send me your answers. I will tell you if your free class is set.</p><a class="cta" id="send" target="_blank" rel="noopener" href="https://wa.me/60187804827">Send on WhatsApp</a><p class="consent">When you send, you say yes to the rules at the bottom of this page.</p></div>
+</dialog>
+
+<script>
+{
+ const $=i=>document.getElementById(i),dlg=$('form'),steps=[...dlg.querySelectorAll('.step')];
+ let step=0,ans={};
+ const show=()=>{
+  steps.forEach((s,i)=>s.hidden=i!==step);
+  $('back').style.visibility=step?'visible':'hidden';
+  $('count').textContent=step<4?`Question ${step+1} of 4`:'Last step';
+  $('prog').style.width=`${(step+1)/steps.length*100}%`;
+  for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.setAttribute('aria-pressed',ans[s.dataset.q]===b.textContent);
+  const m=`Hi Coach Surain, CLASS. I want to try the free class.\nName: ${$('name').value.trim()}\n${ans.who||''}\nPain: ${ans.pain||''}\nDay: ${ans.day||''}`;
+  $('send').href='https://wa.me/60187804827?text='+encodeURIComponent(m);
+ };
+ const open=()=>{show();dlg.showModal();$('hero').pause()};
+ document.querySelectorAll('.go').forEach(a=>a.onclick=open);
+ const name=()=>{const ok=$('name').value.trim();$('err').hidden=!!ok;if(ok){step=1;show()}};
+ $('next').onclick=name;
+ $('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();name()}};
+ for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.onclick=()=>{ans[s.dataset.q]=b.textContent;step++;show()};
+ $('back').onclick=()=>{step--;show()};
+ $('shut').onclick=()=>dlg.close();
+ dlg.onclose=()=>$('hero').play().catch(()=>{});
+ $('sound').onclick=()=>{const v=$('hero');v.muted=false;v.loop=false;v.controls=true;v.classList.add('full');v.currentTime=0;v.play().catch(()=>{});$('sound').hidden=true};
+ const seen=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.intersectionRatio>.9?seen.add(e.target):seen.delete(e.target);$('bar').style.visibility=seen.size?'hidden':'visible'},{threshold:[0,.95]});
+ document.querySelectorAll('main .go').forEach(a=>io.observe(a));
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('hero');v.autoplay=false;v.pause();v.controls=true}
+ window.claude?.hot?.snapshot?.(()=>({step,ans,name:$('name').value,open:dlg.open}));
+ const back=d=>{if(d?.ans){ans=d.ans;step=d.step||0;$('name').value=d.name||'';if(d.open)open()}};
+ window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
+}
+</script>
+</body></html>
