@@ -86,7 +86,7 @@ dialog::backdrop{background:#0b1430e6}
 <footer><div class="wrap">
  <p>Shield Martial Arts &amp; Fitness Academy, Jalan Kolam Air, Johor Bahru<br>6:30 to 7:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Shield+Martial+Arts+%26+Fitness+Academy+Johor" target="_blank" rel="noopener">Map</a></p>
  <details id="legal"><summary>Rules, safety and your details</summary><div>
-  <p><b>Your details.</b> This page does not keep your answers. They go into a WhatsApp message. You choose to send it. I only use them to reply and set up your class. You can ask me to delete them any time.</p>
+  <p><b>Your details.</b> This page does not keep your answers. They go into a WhatsApp message. You choose to send it. I only use them to reply and set up your class. You can ask me to delete them any time. I count visits and button taps, with no cookies.</p>
   <p><b>Rules.</b> These prices are for new people from January 2027. Pay first, then book. The 8 classes must be used in 1 month. Classes you miss do not move to the next month.</p>
   <p><b>Safety.</b> You can get hurt when you exercise. Tell me if you have pain, an injury, a sickness, or are pregnant. Ask your doctor first. You sign a health form before your first class. Every body changes in its own way.</p>
  </div></details>
@@ -121,13 +121,15 @@ dialog::backdrop{background:#0b1430e6}
   const m=`Hi Coach Surain, ${pt()?'PT. I want to ask about 1-on-1 training.':'CLASS. I want to try the free class.'}\nName: ${$('name').value.trim()}\n${ans.who||''}\nPain: ${ans.pain||''}${pt()?'':`\nDay: ${ans.day||''}`}`;
   $('send').href='https://wa.me/60187804827?text='+encodeURIComponent(m);
  };
- const open=()=>{show();dlg.showModal();$('hero').pause()};
+ const tally=n=>window.goatcounter?.count?.({path:n,event:true});
+ const open=()=>{tally('form-open');show();dlg.showModal();$('hero').pause()};
  document.querySelectorAll('.go').forEach(a=>a.onclick=open);
  const name=()=>{const ok=$('name').value.trim();$('err').hidden=!!ok;if(ok){step=1;show()}};
  $('next').onclick=name;
  $('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();name()}};
  for(const s of steps)for(const b of s.querySelectorAll('.opt'))b.onclick=()=>{ans[s.dataset.q]=b.textContent;step+=s.dataset.q==='want'&&pt()?2:1;show()};
  $('back').onclick=()=>{step-=step===steps.length-1&&pt()?2:1;show()};
+ $('send').addEventListener('click',()=>tally(pt()?'whatsapp-pt':'whatsapp-class'));
  $('shut').onclick=()=>dlg.close();
  dlg.onclose=()=>$('hero').play().catch(()=>{});
  $('sound').onclick=()=>{const v=$('hero');v.muted=false;v.loop=false;v.controls=true;v.classList.add('full');v.currentTime=0;v.play().catch(()=>{});$('sound').hidden=true};
@@ -139,4 +141,5 @@ dialog::backdrop{background:#0b1430e6}
  window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
 }
 </script>
+<script data-goatcounter="https://s12fitness.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
